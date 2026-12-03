@@ -242,6 +242,9 @@ h2 .sp{margin-left:auto}
 .gdel{color:var(--seed)}
 .btn.ghost svg{width:16px;height:16px;vertical-align:-3px}
 .gyh .gnx{color:#fff;opacity:.85;font-size:13px;min-height:28px;padding:0;text-decoration:underline}
+.gerc2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gerc2 input{width:100%;min-width:0;box-sizing:border-box;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;font-weight:700;text-align:center}
+.gupr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.gupr .gup{margin:0}
 </style>
 </head>
 <body>
@@ -936,10 +939,12 @@ const GP0={
   ex:[['latpd',3,10,12,90],['row',3,10,12,90],['chest',3,10,12,90],['shpress',3,10,12,90],['latraise',3,12,15,60],['facepull',3,12,15,60],['curl',3,10,12,60],['ohtri',3,10,12,60]],cardio:15},
  B:{n:'Alt vücut',s:'Alt',warm:[['bike','4 dk'],['bwsquat','10 tekrar'],['bridge','10 tekrar'],['legswing','10 öne-arka + 10 yana, her bacak']],light:['legpress','Hafif ağırlıkla 1×12–15 ısınma seti'],
   ex:[['legpress',3,10,12,90],['legext',3,12,15,60],['legcurl',3,12,15,60],['abd',3,15,20,60],['add',3,15,20,60],['hipthrust',3,10,12,90],['splitsq',3,8,10,60],['plank',3,30,45,45]],cardio:10}};
+const START={latpd:[20,2.5],row:[20,2.5],chest:[15,2.5],shpress:[10,2.5],latraise:[2,1],facepull:[7.5,2.5],curl:[4,1],ohtri:[6,1],legpress:[40,10],legext:[15,5],legcurl:[15,5],abd:[25,5],add:[20,5],hipthrust:[20,5],splitsq:[0,2],plank:[30,5]};
+const kgS=v=>v==null?'':String(v).replace('.',',');
 let GV=null,GE=null,REST=null,RT=null;
 const G=()=>S.gym||(S.gym={next:'A',cur:null,logs:[]});
 const clone=o=>JSON.parse(JSON.stringify(o));
-function PR(){const g=G();if((g.pv||1)<2){if(g.prog&&g.prog.w)for(const k of['A','B']){const w=g.prog.w[k];if(w)w.ex.forEach(r=>{if(r[1]===2&&GP0[k].ex.some(q=>q[0]===r[0]))r[1]=3})}g.pv=2}if(!g.prog||!g.prog.order||!g.prog.order.length)g.prog={order:['A','B'],w:clone(GP0)};return g.prog}
+function PR(){const g=G();if((g.pv||1)<2){if(g.prog&&g.prog.w)for(const k of['A','B']){const w=g.prog.w[k];if(w)w.ex.forEach(r=>{if(r[1]===2&&GP0[k].ex.some(q=>q[0]===r[0]))r[1]=3})}g.pv=2}if(g.pv<3){const all=g.prog?Object.values(g.prog.w):[];for(const w of all)w.ex.forEach(r=>{if(r[5]===undefined){const d=START[r[0]];r[5]=d?d[0]:null;r[6]=d?d[1]:(EX(r[0]).time?5:2.5)}});g.pv=3}if(!g.prog||!g.prog.order||!g.prog.order.length){g.prog={order:['A','B'],w:clone(GP0)};for(const w of Object.values(g.prog.w))w.ex.forEach(r=>{const d=START[r[0]];r[5]=d[0];r[6]=d[1]})}return g.prog}
 const W=k=>PR().w[k];
 function nextKey(){const o=PR().order;return o.includes(G().next)?G().next:o[0]}
 function after(k){const o=PR().order;const i=o.indexOf(k);return o[(i+1)%o.length]}
@@ -947,7 +952,9 @@ function EX(id){if(GX[id])return GX[id];const c=(G().custom||{})[id];return c?{n
 const repTxt=([id,n,a,b])=>`${n} × ${a}–${b}${EX(id).time?' sn':id==='splitsq'?' (her bacak)':''}`;
 function lastSets(id){for(const l of G().logs){const s=l.sets&&l.sets[id];if(s&&s.length)return{d:l.date,s}}return null}
 function setsTxt(id,s){return s.map(x=>EX(id).time?`${fx(x.r)} sn`:`${x.kg!=null?fx(x.kg,x.kg%1?1:0)+' kg':'—'} × ${fx(x.r)}`).join(' · ')}
-function progHint(row){const[id,n,,b]=row;const l=lastSets(id);if(!l||l.s.length<n||!l.s.every(x=>(x.r||0)>=b))return'';return EX(id).time?'Süreyi 5–10 sn artır':'Ağırlığı bir kademe artır'}
+function progHint(row){const[id,n,,b,,st,inc]=row;const l=lastSets(id);if(!l||l.s.length<n||!l.s.every(x=>(x.r||0)>=b))return'';const t=EX(id).time,step=inc||(t?5:2.5);
+  if(t){const cur=Math.max(...l.s.map(x=>x.r||0));const v=cur+step;return{v,txt:`Öneri: ${fx(v)} sn'ye çık`}}
+  const cur=Math.max(...l.s.map(x=>x.kg||0));const v=Math.round((cur+step)*100)/100;return{v,txt:`Öneri: ${fx(v,v%1?1:0)} kg'a çık`}}
 const dumbbell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>';
 const playI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const gxBtn=(id,extra='')=>`<button class="gxb" data-gex="${id}" aria-label="${esc(EX(id).n)} nasıl yapılır"><span class="gth">${playI}</span><span class="gxt"><b>${esc(EX(id).n)}</b><em>${extra||esc(EX(id).d)}</em></span></button>`;
@@ -957,15 +964,15 @@ function renderGym(){const el=$('#t-salon');const g=G();if(g.cur){renderSession(
     <div class="row"><button class="btn gst" data-gstart="${nx}">${playI}Antrenmanı başlat</button>${oth.length===1?`<button class="lnk gsw" data-gstart="${oth[0]}">Bugün ${esc(W(oth[0]).n.toLocaleLowerCase('tr'))} yap</button>`:''}</div>${oth.length>1?`<div class="chips" style="margin-top:10px">${oth.map(k=>`<button class="chip gsw2" data-gstart="${k}">${esc(W(k).n)}</button>`).join('')}</div>`:''}</div>
   <div class="card"><h2>Program <button class="add sp" data-ge="open:${pv}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Düzenle</button></h2><div class="chips" style="margin-bottom:6px">${PR().order.map(k=>`<button class="chip ${pv===k?'on':''}" data-gview="${k}">${esc(W(k).n)}</button>`).join('')}</div>
     ${p.warm.length?`<h3 class="gh3">Isınma</h3><div class="gxl">${p.warm.map(([id,t])=>gxBtn(id,t)).join('')}${p.light?`<p class="sub gli">+ ${esc(EX(p.light[0]).n)}: ${esc(p.light[1])}</p>`:''}</div>`:''}
-    <h3 class="gh3">Antrenman</h3><div class="gxl">${p.ex.length?'':'<p class="sub" style="margin:0">Henüz hareket yok. Düzenle\'ye dokunup ekleyebilirsin.</p>'}${p.ex.map(r=>{const l=lastSets(r[0]);const h=progHint(r);return gxBtn(r[0],`${repTxt(r)} · ${r[4]} sn dinlenme${l?`<br><small>Son: ${setsTxt(r[0],l.s)}</small>`:''}${h?`<br><span class="gup">↑ ${h}</span>`:''}`)}).join('')}</div>
+    <h3 class="gh3">Antrenman</h3><div class="gxl">${p.ex.length?'':'<p class="sub" style="margin:0">Henüz hareket yok. Düzenle\'ye dokunup ekleyebilirsin.</p>'}${p.ex.map(r=>{const l=lastSets(r[0]);const h=progHint(r);return gxBtn(r[0],`${repTxt(r)} · ${r[4]} sn dinlenme${l?`<br><small>Son: ${setsTxt(r[0],l.s)}</small>`:''}${h?`<br><span class="gup">↑ ${h.txt}</span>`:''}`)}).join('')}</div>
     ${p.cardio?`<h3 class="gh3">Kardiyo</h3><div class="gxl">${gxBtn('treadmill',`${p.cardio} dk · eğim %8–12 · 5–5,5 km/s`)}</div>`:''}</div>
   <div class="note" style="--c:var(--leaf)"><b>İlerleme kuralı</b>İlk 2 hafta tekniğe odaklan; her setin sonunda 2–3 tekrar daha yapabilecek gücün kalsın. Bir harekette tüm setlerde aralığın üst ucuna ulaşınca (ör. 3×12) bir sonraki antrenmanda ağırlığı artır ve aralığın alt ucundan devam et. Uygulama bunu sana hareketin altında hatırlatır.</div>
   <div class="card"><h2>Geçmiş</h2>${g.logs.length?`<ul class="items">${g.logs.slice(0,8).map(l=>{const ns=Object.values(l.sets||{}).reduce((a,s)=>a+s.length,0);const vol=Object.entries(l.sets||{}).reduce((a,[id,s])=>a+(EX(id)&&EX(id).time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
       return`<li><div class="it" style="flex:1"><span class="n">${esc((W(l.type)||{}).n||l.name||'Antrenman')}</span><span class="q">${fmtShort(l.date)} · ${l.min} dk · ${ns} set${vol?` · ${fx(vol)} kg hacim`:''}</span></div><button class="lnk" data-gdel="${l.id}" aria-label="Sil">Sil</button></li>`}).join('')}</ul>`:'<p class="sub" style="margin:0">İlk antrenmanını bitirdiğinde burada görünecek.</p>'}</div>`}
 function renderSession(el){const c=G().cur,p=W(c.type);if(!p){G().cur=null;save();renderGym();return}const doneEx=p.ex.filter(r=>(c.sets[r[0]]||[]).filter(x=>x.done).length>=r[1]).length;
   const row=(r)=>{const[id,n,a,b,rest]=r;const ex=EX(id);const arr=c.sets[id]||[];const l=lastSets(id);const h=progHint(r);const N=Math.max(n,arr.length);let rows='';
-    for(let i=0;i<N;i++){const x=arr[i]||{};const lx=l&&l.s[i];rows+=`<div class="gset ${x.done?'ok':''}"><span class="gi">${i+1}</span>${ex.time?'<span class="gu"></span>':`<label class="gin"><input inputmode="decimal" data-gin="${id}:${i}:kg" value="${x.kg??''}" placeholder="${lx&&lx.kg!=null?fx(lx.kg,lx.kg%1?1:0):'–'}"><i>kg</i></label>`}<label class="gin"><input inputmode="numeric" data-gin="${id}:${i}:r" value="${x.r??''}" placeholder="${lx?fx(lx.r):a+'–'+b}"><i>${ex.time?'sn':'tekrar'}</i></label><button class="gck" data-gset="${id}:${i}" aria-label="Set ${i+1} tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`}
-    return`<div class="card gex">${gxBtn(id,`${repTxt(r)} · ${rest} sn dinlenme`)}${l?`<p class="sub glast">Geçen sefer: ${setsTxt(id,l.s)}</p>`:''}${h?`<p class="gup">↑ ${h}</p>`:''}<div class="gsets">${rows}</div><button class="lnk" data-gadd="${id}">+ Set ekle</button></div>`};
+    const st=r[5];for(let i=0;i<N;i++){const x=arr[i]||{};const lx=l&&(l.s[i]||l.s[l.s.length-1]);const kv=x.kg!==undefined?x.kg:(lx?lx.kg:(st??null));const rv=x.r!==undefined?x.r:(ex.time&&!lx&&st!=null?st:null);rows+=`<div class="gset ${x.done?'ok':''}"><span class="gi">${i+1}</span>${ex.time?'<span class="gu"></span>':`<label class="gin"><input inputmode="decimal" data-gin="${id}:${i}:kg" value="${kgS(kv)}" placeholder="–"><i>kg</i></label>`}<label class="gin"><input inputmode="numeric" data-gin="${id}:${i}:r" value="${rv??''}" placeholder="${lx?fx(lx.r):a+'–'+b}"><i>${ex.time?'sn':'tekrar'}</i></label><button class="gck" data-gset="${id}:${i}" aria-label="Set ${i+1} tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`}
+    return`<div class="card gex">${gxBtn(id,`${repTxt(r)} · ${rest} sn dinlenme`)}${l?`<p class="sub glast">Geçen sefer: ${setsTxt(id,l.s)}</p>`:''}${h?`<div class="gupr"><span class="gup">↑ ${h.txt}</span><button class="btn sm ghost" data-gapply="${id}:${h.v}">Uygula</button></div>`:''}<div class="gsets">${rows}</div><button class="lnk" data-gadd="${id}">+ Set ekle</button></div>`};
   el.innerHTML=`<div class="card hi gyh"><div class="row" style="justify-content:space-between"><div><span class="sub">${p.n}</span><h2 class="num" id="gEl" style="font-size:30px;margin:0">0:00</h2></div><div class="row"><button class="btn sm gfin" data-gfin="1">Bitir</button></div></div>
     <div class="gbar"><i style="width:${(p.ex.length?doneEx/p.ex.length*100:0)}%"></i></div><p class="sub" style="margin:6px 0 0">${doneEx}/${p.ex.length} hareket tamam</p></div>
   ${p.warm.length?`<div class="card"><h2>Isınma</h2><div class="gxl">${p.warm.map(([id,t])=>`<div class="gwr">${gxBtn(id,t)}<button class="gck ${c.warm[id]?'on':''}" data-gwarm="${id}" aria-label="Tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`).join('')}</div>${p.light?`<p class="sub gli">+ ${esc(EX(p.light[0]).n)}: ${esc(p.light[1])}</p>`:''}</div>`:''}
@@ -1001,6 +1008,7 @@ function gFinish(){const g=G(),c=g.cur;const sets={};for(const[id,a]of Object.en
   if(!ns)ask('Hiç set işaretlenmedi. Antrenman kaydedilmeden iptal edilsin mi? Sıradaki antrenman değişmez.','İptal et',()=>{g.cur=null;REST=null;restDraw();save();renderGym();toast('Antrenman iptal edildi')});else go()}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.gin)return;const c=G().cur;if(!c)return;const[id,i,f]=t.dataset.gin.split(':');const a=c.sets[id]||(c.sets[id]=[]);a[i]=a[i]||{};a[i][f]=num(t.value);save()});
 function gClick(b){const d=b.dataset;if(d.ge){geAct(d.ge);return true}if(d.gex){openGx(d.gex);return true}
+  if(d.gapply){const c=G().cur;const[id,v]=d.gapply.split(':');const r=W(c.type).ex.find(q=>q[0]===id);const a=c.sets[id]||(c.sets[id]=[]);while(a.length<(r?r[1]:3))a.push({});const t=EX(id).time;a.forEach(x=>{if(!x.done){if(t)x.r=+v;else x.kg=+v}});save();const y=scrollY;renderGym();scrollTo({top:y});toast(t?`${fx(+v)} sn girildi`:`${kgS(+v)} kg girildi`);return true}
   if(d.gnext){const g=G();g.next=after(nextKey());save();renderGym();toast(`Sıradaki: ${W(g.next).n}`);return true}
   if(d.gview){GV=d.gview;renderGym();return true}
   if(d.gstart){gStart(d.gstart);return true}
@@ -1013,7 +1021,7 @@ function gClick(b){const d=b.dataset;if(d.ge){geAct(d.ge);return true}if(d.gex){
   if(d.gset){const c=G().cur;const[id,i]=d.gset.split(':');const a=c.sets[id]||(c.sets[id]=[]);const x=a[i]||(a[i]={});
     if(x.done){x.done=false;save();renderGym();return true}
     const row=b.closest('.gset');const kgI=row.querySelector('[data-gin$=":kg"]'),rI=row.querySelector('[data-gin$=":r"]');
-    if(x.kg==null&&kgI&&kgI.placeholder!=='–')x.kg=num(kgI.placeholder);if(x.r==null)x.r=num(rI.placeholder);
+    if(kgI)x.kg=num(kgI.value);x.r=num(rI.value)??num(rI.placeholder);
     if(x.r==null){toast('Tekrar sayısını gir');return true}
     x.done=true;save();const y=scrollY;renderGym();scrollTo({top:y});const r=W(c.type).ex.find(q=>q[0]===id);restStart(r?r[4]:60);return true}
   if(d.grest){if(d.grest==='skip'){REST=null;restDraw()}else if(REST){REST.end+=15000;REST.tot+=15;restDraw()}return true}
@@ -1032,7 +1040,8 @@ function renderEdit(el){const pr=PR(),k=GE,w=W(k);const oi=pr.order.indexOf(k);
       <div class="gert"><button class="gxn" data-gex="${id}"><b>${i+1}. ${esc(ex.n)}</b></button><button class="ib gib" data-ge="up:${i}" aria-label="Yukarı" ${i?'':'disabled'}>${I_UP}</button><button class="ib gib" data-ge="dn:${i}" aria-label="Aşağı" ${i<w.ex.length-1?'':'disabled'}>${I_DN}</button><button class="ib gib gdx" data-ge="del:${i}" aria-label="Çıkar">${I_X}</button></div>
       <div class="gerc"><div class="gcf"><span>Set</span><div class="gstp"><button data-ge="s-:${i}" aria-label="Set azalt">${I_M}</button><b>${n}</b><button data-ge="s+:${i}" aria-label="Set artır">${I_P}</button></div></div>
         <div class="gcf"><span>${ex.time?'Süre (sn)':'Tekrar'}</span><div class="grng"><input inputmode="numeric" data-gf="a:${i}" value="${a}" aria-label="En az"><i>–</i><input inputmode="numeric" data-gf="b:${i}" value="${b}" aria-label="En çok"></div></div>
-        <div class="gcf"><span>Dinlenme</span><select data-gf="rest:${i}">${RESTS.map(v=>`<option value="${v}" ${v===rest?'selected':''}>${v} sn</option>`).join('')}</select></div></div></div>`}).join('')}</div>
+        <div class="gcf"><span>Dinlenme</span><select data-gf="rest:${i}">${RESTS.map(v=>`<option value="${v}" ${v===rest?'selected':''}>${v} sn</option>`).join('')}</select></div></div>
+        <div class="gerc2"><div class="gcf"><span>Başlangıç ${ex.time?'(sn)':'(kg)'}</span><input inputmode="decimal" data-gf="st:${i}" value="${kgS(r[5])}" placeholder="–"></div><div class="gcf"><span>Önerilen artış ${ex.time?'(sn)':'(kg)'}</span><input inputmode="decimal" data-gf="inc:${i}" value="${kgS(r[6])}" placeholder="${ex.time?5:'2,5'}"></div></div></div>`}).join('')}</div>
     <button class="add" data-ge="add" style="margin-top:10px">${I_P}Hareket ekle</button>
     <h3 class="gh3">Isınma</h3><div class="gel">${w.warm.map(([id,t],j)=>`<div class="ger2"><div class="gert"><button class="gxn" data-gex="${id}"><b>${esc(EX(id).n)}</b></button><button class="ib gib gdx" data-ge="wdel:${j}" aria-label="Çıkar">${I_X}</button></div><input class="gwi" data-gf="wt:${j}" value="${esc(t)}" aria-label="Süre / tekrar"></div>`).join('')}</div>
     <button class="add" data-ge="wadd" style="margin-top:10px">${I_P}Isınma hareketi ekle</button></div>
@@ -1057,7 +1066,7 @@ function geAct(cmd){const i=cmd.indexOf(':'),a=i<0?cmd:cmd.slice(0,i),v=i<0?'':c
   else if(a==='wadd'){pickEx(true);return}
   else if(a==='wup'||a==='wdn'){const o=pr.order,j=o.indexOf(GE),t=a==='wup'?j-1:j+1;if(t<0||t>=o.length)return;[o[j],o[t]]=[o[t],o[j]]}
   else if(a==='wrm'){ask(`"${w.n}" silinsin mi? Geçmiş kayıtları kalır.`,'Sil',()=>{delete pr.w[GE];pr.order=pr.order.filter(x=>x!==GE);GE=pr.order[0];save();renderGym();toast('Antrenman silindi')});return}
-  else if(a==='reset'){ask('Program varsayılan üst/alt haline dönsün mü? Kendi değişikliklerin silinir, antrenman geçmişin kalır.','Varsayılana dön',()=>{G().prog={order:['A','B'],w:clone(GP0)};G().next=nextKey();GE='A';save();renderGym();toast('Varsayılan program yüklendi')});return}
+  else if(a==='reset'){ask('Program varsayılan üst/alt haline dönsün mü? Kendi değişikliklerin silinir, antrenman geçmişin kalır.','Varsayılana dön',()=>{G().prog=null;PR();G().next=nextKey();GE='A';save();renderGym();toast('Varsayılan program yüklendi')});return}
   save();geRe()}
 function pickEx(warm){const w=W(GE);const have=new Set((warm?w.warm:w.ex).map(r=>r[0]));const cust=G().custom||{};
   const lib=Object.entries(GX).filter(([id,x])=>warm?!!x.w:!x.w&&id!=='treadmill');
@@ -1068,7 +1077,7 @@ function pickEx(warm){const w=W(GE);const have=new Set((warm?w.warm:w.ex).map(r=
    ${warm?'':`<h3 class="gh3">Listede yoksa</h3><div class="f"><label for="pkN">Hareketin adı</label><input type="text" id="pkN" maxlength="40" placeholder="ör. Cable kickback"></div>
    <label class="gtg"><input type="checkbox" id="pkT"> Süreyle yapılan hareket (plank gibi)</label><button class="btn" id="pkA" style="width:100%;margin-top:10px">Kendi hareketimi ekle</button>`}
    <button class="btn ghost" id="pkX" style="width:100%;margin-top:10px">Kapat</button>`);
-  const addId=(id)=>{if(warm)w.warm.push([id,'10 tekrar']);else{const t=EX(id).time;w.ex.push([id,3,t?30:10,t?45:12,t?45:60])}save();closeSheet();geRe();toast(`${EX(id).n} eklendi`)};
+  const addId=(id)=>{if(warm)w.warm.push([id,'10 tekrar']);else{const t=EX(id).time;{const sd=START[id];w.ex.push([id,3,t?30:10,t?45:12,t?45:60,sd?sd[0]:(t?30:null),sd?sd[1]:(t?5:2.5)])}}save();closeSheet();geRe();toast(`${EX(id).n} eklendi`)};
   $$('#sh [data-pk]').forEach(b=>b.onclick=()=>{if(b.classList.contains('in')){toast('Bu hareket zaten programda');return}addId(b.dataset.pk)});
   $('#pkX').onclick=closeSheet;
   if(!warm)$('#pkA').onclick=()=>{const nm=$('#pkN').value.trim();if(!nm){toast('Hareketin adını yaz');return}const g=G();g.custom=g.custom||{};const id='c'+uid();g.custom[id]={n:nm,time:$('#pkT').checked};addId(id)}}
@@ -1077,6 +1086,8 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.datase
   else if(f==='cardio'){w.cardio=Math.max(0,Math.min(90,Math.round(num(t.value)||0)))}
   else if(f==='a'||f==='b'){const r=w.ex[k];let v=Math.max(1,Math.min(600,Math.round(num(t.value)||0)));if(!num(t.value)){geRe();return}r[f==='a'?2:3]=v;if(r[2]>r[3]){[r[2],r[3]]=[r[3],r[2]];save();geRe();return}}
   else if(f==='rest'){w.ex[k][4]=+t.value}
+  else if(f==='st'){const v=num(t.value);w.ex[k][5]=v==null?null:Math.max(0,Math.min(500,v))}
+  else if(f==='inc'){const v=num(t.value);w.ex[k][6]=v==null||v<=0?null:Math.min(50,v)}
   else if(f==='wt'){w.warm[k][1]=t.value.trim().slice(0,60)}
   save();if(f==='n'){const c=$(`#t-salon [data-ge="sel:${GE}"]`);if(c)c.textContent=w.n}});
 

@@ -219,6 +219,28 @@ p.gup{margin:6px 0 0}
 .gol,.ger{margin:0;padding-left:20px}.gol li,.ger li{margin:4px 0}
 .ger li::marker{content:"✕  ";color:var(--seed)}
 @media (prefers-reduced-motion:reduce){.gph img.b{animation:none;opacity:0}}
+h2 .sp{margin-left:auto}
+.gel{display:grid;gap:8px}
+.ger2{background:var(--card2);border-radius:14px;padding:8px 8px 10px 12px}
+.gert{display:flex;align-items:center;gap:4px}
+.gxn{all:unset;cursor:pointer;flex:1;min-width:0;font-size:15px;padding:6px 0}.gxn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gib{width:36px;height:36px;border-radius:10px;border:0;background:var(--card);color:var(--muted);display:grid;place-items:center}.gib svg{width:18px;height:18px}.gib:disabled{opacity:.35}
+.gdx{color:var(--seed)}
+.gerc{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-top:6px;align-items:end}
+.gcf span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.03em}
+.gstp{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;height:42px}
+.gstp button{border:0;background:none;width:34px;height:40px;color:var(--garnet);display:grid;place-items:center}.gstp svg{width:16px;height:16px}.gstp b{min-width:18px;text-align:center;font-size:17px}
+.grng{display:flex;align-items:center;gap:4px}.grng i{font-style:normal;color:var(--muted)}
+.grng input,.gcf select,.gwi{width:100%;min-width:0;box-sizing:border-box;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;font-weight:700;text-align:center;padding:0 4px}
+.gcf select{font-size:14px;padding:0 6px;text-align:left}
+.gwi{text-align:left;font-weight:500;font-size:15px;padding:0 10px;margin-top:6px}
+.gpl{display:grid;gap:6px}
+.gpk{all:unset;cursor:pointer;display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;background:var(--card2)}
+.gpk b{font-size:15px}.gpk em{font-style:normal;font-size:13px;color:var(--muted)}
+.gpk.in{opacity:.5}
+.gtg{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}
+.gdel{color:var(--seed)}
+.btn.ghost svg{width:16px;height:16px;vertical-align:-3px}
 </style>
 </head>
 <body>
@@ -908,40 +930,46 @@ E.treadmill={n:'Eğimli yürüyüş',d:'Koşu bandı',ph:'Walking_Treadmill',m:[
  hl:J=>[]};
 return E})();
 /* ---------- Salon: program ve antrenman ---------- */
-const GP={
+const GP0={
  A:{n:'Üst vücut',s:'Üst',warm:[['bike','4 dk'],['armcirc','10 öne + 10 geriye'],['catcow','8 tekrar']],light:['latpd','Çalışma ağırlığının yarısıyla 1×12–15 hafif set'],
   ex:[['latpd',3,10,12,90],['row',3,10,12,90],['chest',3,10,12,90],['shpress',3,10,12,90],['latraise',2,12,15,60],['facepull',2,12,15,60],['curl',2,10,12,60],['ohtri',2,10,12,60]],cardio:15},
  B:{n:'Alt vücut',s:'Alt',warm:[['bike','4 dk'],['bwsquat','10 tekrar'],['bridge','10 tekrar'],['legswing','10 öne-arka + 10 yana, her bacak']],light:['legpress','Hafif ağırlıkla 1×12–15 ısınma seti'],
   ex:[['legpress',3,10,12,90],['legext',2,12,15,60],['legcurl',2,12,15,60],['abd',2,15,20,60],['add',2,15,20,60],['hipthrust',3,10,12,90],['splitsq',2,8,10,60],['plank',3,30,45,45]],cardio:10}};
-let GV=null,REST=null,RT=null;
+let GV=null,GE=null,REST=null,RT=null;
 const G=()=>S.gym||(S.gym={next:'A',cur:null,logs:[]});
-const repTxt=([id,n,a,b])=>`${n} × ${a}–${b}${GX[id].time?' sn':id==='splitsq'?' (her bacak)':''}`;
+const clone=o=>JSON.parse(JSON.stringify(o));
+function PR(){const g=G();if(!g.prog||!g.prog.order||!g.prog.order.length)g.prog={order:['A','B'],w:clone(GP0)};return g.prog}
+const W=k=>PR().w[k];
+function nextKey(){const o=PR().order;return o.includes(G().next)?G().next:o[0]}
+function after(k){const o=PR().order;const i=o.indexOf(k);return o[(i+1)%o.length]}
+function EX(id){if(GX[id])return GX[id];const c=(G().custom||{})[id];return c?{n:c.n,d:c.time?'Kendi hareketin · süreli':'Kendi hareketin',time:c.time,custom:1,m:[],m2:[],set:[],st:[],er:[]}:{n:'Silinmiş hareket',d:'',m:[],m2:[],set:[],st:[],er:[],custom:1}}
+const repTxt=([id,n,a,b])=>`${n} × ${a}–${b}${EX(id).time?' sn':id==='splitsq'?' (her bacak)':''}`;
 function lastSets(id){for(const l of G().logs){const s=l.sets&&l.sets[id];if(s&&s.length)return{d:l.date,s}}return null}
-function setsTxt(id,s){return s.map(x=>GX[id].time?`${fx(x.r)} sn`:`${x.kg!=null?fx(x.kg,x.kg%1?1:0)+' kg':'—'} × ${fx(x.r)}`).join(' · ')}
-function progHint(row){const[id,n,,b]=row;const l=lastSets(id);if(!l||l.s.length<n||!l.s.every(x=>(x.r||0)>=b))return'';return GX[id].time?'Süreyi 5–10 sn artır':'Ağırlığı bir kademe artır'}
+function setsTxt(id,s){return s.map(x=>EX(id).time?`${fx(x.r)} sn`:`${x.kg!=null?fx(x.kg,x.kg%1?1:0)+' kg':'—'} × ${fx(x.r)}`).join(' · ')}
+function progHint(row){const[id,n,,b]=row;const l=lastSets(id);if(!l||l.s.length<n||!l.s.every(x=>(x.r||0)>=b))return'';return EX(id).time?'Süreyi 5–10 sn artır':'Ağırlığı bir kademe artır'}
 const dumbbell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>';
 const playI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
-const gxBtn=(id,extra='')=>`<button class="gxb" data-gex="${id}" aria-label="${esc(GX[id].n)} nasıl yapılır"><span class="gth">${playI}</span><span class="gxt"><b>${esc(GX[id].n)}</b><em>${extra||esc(GX[id].d)}</em></span></button>`;
+const gxBtn=(id,extra='')=>`<button class="gxb" data-gex="${id}" aria-label="${esc(EX(id).n)} nasıl yapılır"><span class="gth">${playI}</span><span class="gxt"><b>${esc(EX(id).n)}</b><em>${extra||esc(EX(id).d)}</em></span></button>`;
 function renderGym(){const el=$('#t-salon');const g=G();if(g.cur){renderSession(el);return}
-  const nx=g.next,pv=GV||nx,p=GP[pv],np=GP[nx];const wk=g.logs.filter(l=>diffDays(today(),l.date)<7).length;
-  el.innerHTML=`<div class="card hi gyh"><span class="sub">Sıradaki antrenman</span><h2 style="font-size:28px;margin:2px 0 4px">${np.n}</h2><p class="sub" style="margin:0 0 14px">${np.ex.length} hareket · ~60 dk · bu hafta ${wk} antrenman</p>
-    <div class="row"><button class="btn gst" data-gstart="${nx}">${playI}Antrenmanı başlat</button><button class="lnk gsw" data-gstart="${nx==='A'?'B':'A'}">Bugün ${GP[nx==='A'?'B':'A'].s.toLocaleLowerCase('tr')} yap</button></div></div>
-  <div class="card"><h2>Program</h2><div class="chips" style="margin-bottom:6px">${['A','B'].map(k=>`<button class="chip ${pv===k?'on':''}" data-gview="${k}">${GP[k].n}</button>`).join('')}</div>
-    <h3 class="gh3">Isınma · ~7 dk</h3><div class="gxl">${p.warm.map(([id,t])=>gxBtn(id,t)).join('')}<p class="sub gli">+ ${esc(GX[p.light[0]].n)}: ${esc(p.light[1])}</p></div>
-    <h3 class="gh3">Antrenman</h3><div class="gxl">${p.ex.map(r=>{const l=lastSets(r[0]);const h=progHint(r);return gxBtn(r[0],`${repTxt(r)} · ${r[4]} sn dinlenme${l?`<br><small>Son: ${setsTxt(r[0],l.s)}</small>`:''}${h?`<br><span class="gup">↑ ${h}</span>`:''}`)}).join('')}</div>
-    <h3 class="gh3">Kardiyo</h3><div class="gxl">${gxBtn('treadmill',`${p.cardio} dk · eğim %8–12 · 5–5,5 km/s`)}</div></div>
+  if(GE&&W(GE)){renderEdit(el);return}GE=null;const nx=nextKey(),pv=(GV&&W(GV))?GV:nx,p=W(pv),np=W(nx);const oth=PR().order.filter(k=>k!==nx);const wk=g.logs.filter(l=>diffDays(today(),l.date)<7).length;
+  el.innerHTML=`<div class="card hi gyh"><span class="sub">Sıradaki antrenman</span><h2 style="font-size:28px;margin:2px 0 4px">${np.n}</h2><p class="sub" style="margin:0 0 14px">${np.ex.length} hareket · bu hafta ${wk} antrenman</p>
+    <div class="row"><button class="btn gst" data-gstart="${nx}">${playI}Antrenmanı başlat</button>${oth.length===1?`<button class="lnk gsw" data-gstart="${oth[0]}">Bugün ${esc(W(oth[0]).n.toLocaleLowerCase('tr'))} yap</button>`:''}</div>${oth.length>1?`<div class="chips" style="margin-top:10px">${oth.map(k=>`<button class="chip gsw2" data-gstart="${k}">${esc(W(k).n)}</button>`).join('')}</div>`:''}</div>
+  <div class="card"><h2>Program <button class="add sp" data-ge="open:${pv}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Düzenle</button></h2><div class="chips" style="margin-bottom:6px">${PR().order.map(k=>`<button class="chip ${pv===k?'on':''}" data-gview="${k}">${esc(W(k).n)}</button>`).join('')}</div>
+    ${p.warm.length?`<h3 class="gh3">Isınma</h3><div class="gxl">${p.warm.map(([id,t])=>gxBtn(id,t)).join('')}${p.light?`<p class="sub gli">+ ${esc(EX(p.light[0]).n)}: ${esc(p.light[1])}</p>`:''}</div>`:''}
+    <h3 class="gh3">Antrenman</h3><div class="gxl">${p.ex.length?'':'<p class="sub" style="margin:0">Henüz hareket yok. Düzenle\'ye dokunup ekleyebilirsin.</p>'}${p.ex.map(r=>{const l=lastSets(r[0]);const h=progHint(r);return gxBtn(r[0],`${repTxt(r)} · ${r[4]} sn dinlenme${l?`<br><small>Son: ${setsTxt(r[0],l.s)}</small>`:''}${h?`<br><span class="gup">↑ ${h}</span>`:''}`)}).join('')}</div>
+    ${p.cardio?`<h3 class="gh3">Kardiyo</h3><div class="gxl">${gxBtn('treadmill',`${p.cardio} dk · eğim %8–12 · 5–5,5 km/s`)}</div>`:''}</div>
   <div class="note" style="--c:var(--leaf)"><b>İlerleme kuralı</b>İlk 2 hafta tekniğe odaklan; her setin sonunda 2–3 tekrar daha yapabilecek gücün kalsın. Bir harekette tüm setlerde aralığın üst ucuna ulaşınca (ör. 3×12) bir sonraki antrenmanda ağırlığı artır ve aralığın alt ucundan devam et. Uygulama bunu sana hareketin altında hatırlatır.</div>
-  <div class="card"><h2>Geçmiş</h2>${g.logs.length?`<ul class="items">${g.logs.slice(0,8).map(l=>{const ns=Object.values(l.sets||{}).reduce((a,s)=>a+s.length,0);const vol=Object.entries(l.sets||{}).reduce((a,[id,s])=>a+(GX[id]&&GX[id].time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
-      return`<li><div class="it" style="flex:1"><span class="n">${GP[l.type].n}</span><span class="q">${fmtShort(l.date)} · ${l.min} dk · ${ns} set${vol?` · ${fx(vol)} kg hacim`:''}</span></div><button class="lnk" data-gdel="${l.id}" aria-label="Sil">Sil</button></li>`}).join('')}</ul>`:'<p class="sub" style="margin:0">İlk antrenmanını bitirdiğinde burada görünecek.</p>'}</div>`}
-function renderSession(el){const c=G().cur,p=GP[c.type];const doneEx=p.ex.filter(r=>(c.sets[r[0]]||[]).filter(x=>x.done).length>=r[1]).length;
-  const row=(r)=>{const[id,n,a,b,rest]=r;const ex=GX[id];const arr=c.sets[id]||[];const l=lastSets(id);const h=progHint(r);const N=Math.max(n,arr.length);let rows='';
+  <div class="card"><h2>Geçmiş</h2>${g.logs.length?`<ul class="items">${g.logs.slice(0,8).map(l=>{const ns=Object.values(l.sets||{}).reduce((a,s)=>a+s.length,0);const vol=Object.entries(l.sets||{}).reduce((a,[id,s])=>a+(EX(id)&&EX(id).time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
+      return`<li><div class="it" style="flex:1"><span class="n">${esc((W(l.type)||{}).n||l.name||'Antrenman')}</span><span class="q">${fmtShort(l.date)} · ${l.min} dk · ${ns} set${vol?` · ${fx(vol)} kg hacim`:''}</span></div><button class="lnk" data-gdel="${l.id}" aria-label="Sil">Sil</button></li>`}).join('')}</ul>`:'<p class="sub" style="margin:0">İlk antrenmanını bitirdiğinde burada görünecek.</p>'}</div>`}
+function renderSession(el){const c=G().cur,p=W(c.type);if(!p){G().cur=null;save();renderGym();return}const doneEx=p.ex.filter(r=>(c.sets[r[0]]||[]).filter(x=>x.done).length>=r[1]).length;
+  const row=(r)=>{const[id,n,a,b,rest]=r;const ex=EX(id);const arr=c.sets[id]||[];const l=lastSets(id);const h=progHint(r);const N=Math.max(n,arr.length);let rows='';
     for(let i=0;i<N;i++){const x=arr[i]||{};const lx=l&&l.s[i];rows+=`<div class="gset ${x.done?'ok':''}"><span class="gi">${i+1}</span>${ex.time?'<span class="gu"></span>':`<label class="gin"><input inputmode="decimal" data-gin="${id}:${i}:kg" value="${x.kg??''}" placeholder="${lx&&lx.kg!=null?fx(lx.kg,lx.kg%1?1:0):'–'}"><i>kg</i></label>`}<label class="gin"><input inputmode="numeric" data-gin="${id}:${i}:r" value="${x.r??''}" placeholder="${lx?fx(lx.r):a+'–'+b}"><i>${ex.time?'sn':'tekrar'}</i></label><button class="gck" data-gset="${id}:${i}" aria-label="Set ${i+1} tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`}
     return`<div class="card gex">${gxBtn(id,`${repTxt(r)} · ${rest} sn dinlenme`)}${l?`<p class="sub glast">Geçen sefer: ${setsTxt(id,l.s)}</p>`:''}${h?`<p class="gup">↑ ${h}</p>`:''}<div class="gsets">${rows}</div><button class="lnk" data-gadd="${id}">+ Set ekle</button></div>`};
   el.innerHTML=`<div class="card hi gyh"><div class="row" style="justify-content:space-between"><div><span class="sub">${p.n}</span><h2 class="num" id="gEl" style="font-size:30px;margin:0">0:00</h2></div><div class="row"><button class="btn sm gfin" data-gfin="1">Bitir</button></div></div>
-    <div class="gbar"><i style="width:${doneEx/p.ex.length*100}%"></i></div><p class="sub" style="margin:6px 0 0">${doneEx}/${p.ex.length} hareket tamam</p></div>
-  <div class="card"><h2>Isınma</h2><div class="gxl">${p.warm.map(([id,t])=>`<div class="gwr">${gxBtn(id,t)}<button class="gck ${c.warm[id]?'on':''}" data-gwarm="${id}" aria-label="Tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`).join('')}</div><p class="sub gli">+ ${esc(GX[p.light[0]].n)}: ${esc(p.light[1])}</p></div>
+    <div class="gbar"><i style="width:${(p.ex.length?doneEx/p.ex.length*100:0)}%"></i></div><p class="sub" style="margin:6px 0 0">${doneEx}/${p.ex.length} hareket tamam</p></div>
+  ${p.warm.length?`<div class="card"><h2>Isınma</h2><div class="gxl">${p.warm.map(([id,t])=>`<div class="gwr">${gxBtn(id,t)}<button class="gck ${c.warm[id]?'on':''}" data-gwarm="${id}" aria-label="Tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`).join('')}</div>${p.light?`<p class="sub gli">+ ${esc(EX(p.light[0]).n)}: ${esc(p.light[1])}</p>`:''}</div>`:''}
   ${p.ex.map(row).join('')}
-  <div class="card"><h2>Kardiyo</h2><div class="gwr">${gxBtn('treadmill',`${p.cardio} dk · eğim %8–12 · 5–5,5 km/s`)}<button class="gck ${c.cardio?'on':''}" data-gcardio="1" aria-label="Tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>
+  ${p.cardio?`<div class="card"><h2>Kardiyo</h2><div class="gwr">${gxBtn('treadmill',`${p.cardio} dk · eğim %8–12 · 5–5,5 km/s`)}<button class="gck ${c.cardio?'on':''}" data-gcardio="1" aria-label="Tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>`:''}
   <div class="row" style="margin:4px 0 18px"><button class="btn" data-gfin="1" style="flex:1">Antrenmanı bitir</button><button class="btn ghost" data-gcancel="1">İptal</button></div>`;
   gTick()}
 function gTick(){const e=$('#gEl');const c=G().cur;if(!e||!c)return;const s=Math.floor((Date.now()-c.start)/1000);e.textContent=`${Math.floor(s/60)}:${pad(s%60)}`}
@@ -951,7 +979,7 @@ function restStart(sec){REST={end:Date.now()+sec*1000,tot:sec};try{if(!beep.a)be
 function restDraw(){const b=$('#gRest');if(!REST){b.classList.remove('on');clearInterval(RT);return}const left=Math.ceil((REST.end-Date.now())/1000);
   if(left<=0){REST=null;b.classList.remove('on');clearInterval(RT);beep();try{navigator.vibrate&&navigator.vibrate([200,80,200])}catch(e){}toast('Dinlenme bitti · sıradaki set');return}
   b.classList.add('on');$('#gRt').textContent=`${Math.floor(left/60)}:${pad(left%60)}`;$('#gRb').style.width=`${clamp(left/REST.tot*100)}%`}
-function openGx(id){const ex=GX[id];const ol=a=>`<ol class="gol">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+function openGx(id){const ex=EX(id);if(ex.custom){openSheet(`<h2>${esc(ex.n)}</h2><p class="sub">${esc(ex.d)}</p><div class="note" style="margin-top:12px">Bu hareketi sen ekledin; animasyonu ve anlatımı yok. Setlerini normal şekilde kaydedebilirsin.</div><button class="btn ghost" id="gX" style="width:100%">Kapat</button>`);$('#gX').onclick=closeSheet;return}const ol=a=>`<ol class="gol">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
   openSheet(`<h2>${esc(ex.n)}</h2><p class="sub" style="margin:0 0 12px">${esc(ex.d)}</p>
   ${ex.ph?`<div class="chips" style="margin-bottom:10px"><button class="chip on" data-gm="a">Animasyon</button><button class="chip" data-gm="p">Fotoğraf</button></div>`:''}
   <div class="gstage" id="gSa"><svg viewBox="0 0 360 330" role="img" aria-label="${esc(ex.n)} animasyonu"><g id="gG"></g></svg><div class="glab" id="gLab"></div></div>
@@ -965,13 +993,13 @@ function openGx(id){const ex=GX[id];const ol=a=>`<ol class="gol">${a.map(x=>`<li
 function gStart(t){const g=G();g.cur={type:t,start:Date.now(),warm:{},sets:{},cardio:false};save();renderGym();window.scrollTo({top:0})}
 function gFinish(){const g=G(),c=g.cur;const sets={};for(const[id,a]of Object.entries(c.sets)){const d=a.filter(x=>x.done).map(x=>({kg:x.kg??null,r:x.r??null}));if(d.length)sets[id]=d}
   const ns=Object.values(sets).reduce((a,s)=>a+s.length,0);
-  const go=()=>{const min=Math.max(1,Math.round((Date.now()-c.start)/60000));const log={id:uid(),date:today(),type:c.type,min,sets,cardio:!!c.cardio};g.logs.unshift(log);g.next=c.type==='A'?'B':'A';g.cur=null;REST=null;restDraw();
+  const go=()=>{const min=Math.max(1,Math.round((Date.now()-c.start)/60000));const log={id:uid(),date:today(),type:c.type,name:W(c.type).n,min,sets,cardio:!!c.cardio};g.logs.unshift(log);g.next=after(c.type);g.cur=null;REST=null;restDraw();
     const d=D(today());d.acts=d.acts||[];d.acts.push({type:'fitness',min,int:'orta',id:uid(),gym:log.id});save();renderGym();window.scrollTo({top:0});
-    const vol=Object.entries(sets).reduce((a,[id,s])=>a+(GX[id].time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
-    openSheet(`<h2>Antrenman tamam 💪</h2><div class="psum"><b class="num">${min}</b><span>dakika</span><small>${ns} set${vol?` · ${fx(vol)} kg toplam hacim`:''}</small></div><p class="sub" style="margin:12px 0">Bugün sekmesine ${min} dk “Fitness / ağırlık” seansı eklendi. Sıradaki antrenman: <b>${GP[g.next].n}</b>.</p><button class="btn" id="gOk" style="width:100%">Harika</button>`);$('#gOk').onclick=closeSheet};
+    const vol=Object.entries(sets).reduce((a,[id,s])=>a+(EX(id).time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
+    openSheet(`<h2>Antrenman tamam 💪</h2><div class="psum"><b class="num">${min}</b><span>dakika</span><small>${ns} set${vol?` · ${fx(vol)} kg toplam hacim`:''}</small></div><p class="sub" style="margin:12px 0">Bugün sekmesine ${min} dk “Fitness / ağırlık” seansı eklendi. Sıradaki antrenman: <b>${W(g.next).n}</b>.</p><button class="btn" id="gOk" style="width:100%">Harika</button>`);$('#gOk').onclick=closeSheet};
   if(!ns)ask('Hiç set işaretlenmedi. Yine de bitirilsin mi?','Bitir',go);else go()}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.gin)return;const c=G().cur;if(!c)return;const[id,i,f]=t.dataset.gin.split(':');const a=c.sets[id]||(c.sets[id]=[]);a[i]=a[i]||{};a[i][f]=num(t.value);save()});
-function gClick(b){const d=b.dataset;if(d.gex){openGx(d.gex);return true}
+function gClick(b){const d=b.dataset;if(d.ge){geAct(d.ge);return true}if(d.gex){openGx(d.gex);return true}
   if(d.gview){GV=d.gview;renderGym();return true}
   if(d.gstart){gStart(d.gstart);return true}
   if(d.gfin){gFinish();return true}
@@ -979,15 +1007,76 @@ function gClick(b){const d=b.dataset;if(d.gex){openGx(d.gex);return true}
   if(d.gdel){ask('Bu antrenman kaydı silinsin mi?','Sil',()=>{const g=G();g.logs=g.logs.filter(l=>l.id!==d.gdel);for(const k in S.days){const a=S.days[k].acts;if(a)S.days[k].acts=a.filter(x=>x.gym!==d.gdel)}save();renderGym()});return true}
   if(d.gwarm){const c=G().cur;c.warm[d.gwarm]=!c.warm[d.gwarm];save();b.classList.toggle('on',!!c.warm[d.gwarm]);return true}
   if(d.gcardio){const c=G().cur;c.cardio=!c.cardio;save();b.classList.toggle('on',c.cardio);return true}
-  if(d.gadd){const c=G().cur;const a=c.sets[d.gadd]||(c.sets[d.gadd]=[]);const n=GP[c.type].ex.find(r=>r[0]===d.gadd)[1];while(a.length<n)a.push({});a.push({});save();renderGym();return true}
+  if(d.gadd){const c=G().cur;const a=c.sets[d.gadd]||(c.sets[d.gadd]=[]);const n=(W(c.type).ex.find(r=>r[0]===d.gadd)||[0,0])[1];while(a.length<n)a.push({});a.push({});save();renderGym();return true}
   if(d.gset){const c=G().cur;const[id,i]=d.gset.split(':');const a=c.sets[id]||(c.sets[id]=[]);const x=a[i]||(a[i]={});
     if(x.done){x.done=false;save();renderGym();return true}
     const row=b.closest('.gset');const kgI=row.querySelector('[data-gin$=":kg"]'),rI=row.querySelector('[data-gin$=":r"]');
     if(x.kg==null&&kgI&&kgI.placeholder!=='–')x.kg=num(kgI.placeholder);if(x.r==null)x.r=num(rI.placeholder);
     if(x.r==null){toast('Tekrar sayısını gir');return true}
-    x.done=true;save();const y=scrollY;renderGym();scrollTo({top:y});const r=GP[c.type].ex.find(q=>q[0]===id);restStart(r[4]);return true}
+    x.done=true;save();const y=scrollY;renderGym();scrollTo({top:y});const r=W(c.type).ex.find(q=>q[0]===id);restStart(r?r[4]:60);return true}
   if(d.grest){if(d.grest==='skip'){REST=null;restDraw()}else if(REST){REST.end+=15000;REST.tot+=15;restDraw()}return true}
   return false}
+/* ---------- Salon: program düzenleyici ---------- */
+const RESTS=[30,45,60,75,90,120,150,180];
+const ic=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const I_UP=ic('M6 15l6-6 6 6'),I_DN=ic('M6 9l6 6 6-6'),I_X=ic('M6 6l12 12M18 6L6 18'),I_M=ic('M6 12h12'),I_P=ic('M12 6v12M6 12h12');
+function renderEdit(el){const pr=PR(),k=GE,w=W(k);const oi=pr.order.indexOf(k);
+  el.innerHTML=`<div class="card"><h2>Programı düzenle <button class="btn sm sp" data-ge="close">Bitti</button></h2>
+    <div class="chips">${pr.order.map(x=>`<button class="chip ${x===k?'on':''}" data-ge="sel:${x}">${esc(W(x).n)}</button>`).join('')}<button class="chip" data-ge="new">+ Yeni antrenman</button></div>
+    <p class="sub" style="margin:10px 0 0">Antrenmanlar bu sırayla dönüşümlü gelir.</p></div>
+  <div class="card"><div class="grid2"><div class="f"><label for="geN">Antrenman adı</label><input type="text" id="geN" data-gf="n" value="${esc(w.n)}" maxlength="30"></div>
+    <div class="f"><label for="geC">Kardiyo (dk, 0 = yok)</label><input type="text" id="geC" data-gf="cardio" inputmode="numeric" value="${w.cardio||0}"></div></div>
+    <h3 class="gh3">Hareketler</h3><div class="gel">${w.ex.map((r,i)=>{const[id,n,a,b,rest]=r;const ex=EX(id);return`<div class="ger2">
+      <div class="gert"><button class="gxn" data-gex="${id}"><b>${i+1}. ${esc(ex.n)}</b></button><button class="ib gib" data-ge="up:${i}" aria-label="Yukarı" ${i?'':'disabled'}>${I_UP}</button><button class="ib gib" data-ge="dn:${i}" aria-label="Aşağı" ${i<w.ex.length-1?'':'disabled'}>${I_DN}</button><button class="ib gib gdx" data-ge="del:${i}" aria-label="Çıkar">${I_X}</button></div>
+      <div class="gerc"><div class="gcf"><span>Set</span><div class="gstp"><button data-ge="s-:${i}" aria-label="Set azalt">${I_M}</button><b>${n}</b><button data-ge="s+:${i}" aria-label="Set artır">${I_P}</button></div></div>
+        <div class="gcf"><span>${ex.time?'Süre (sn)':'Tekrar'}</span><div class="grng"><input inputmode="numeric" data-gf="a:${i}" value="${a}" aria-label="En az"><i>–</i><input inputmode="numeric" data-gf="b:${i}" value="${b}" aria-label="En çok"></div></div>
+        <div class="gcf"><span>Dinlenme</span><select data-gf="rest:${i}">${RESTS.map(v=>`<option value="${v}" ${v===rest?'selected':''}>${v} sn</option>`).join('')}</select></div></div></div>`}).join('')}</div>
+    <button class="add" data-ge="add" style="margin-top:10px">${I_P}Hareket ekle</button>
+    <h3 class="gh3">Isınma</h3><div class="gel">${w.warm.map(([id,t],j)=>`<div class="ger2"><div class="gert"><button class="gxn" data-gex="${id}"><b>${esc(EX(id).n)}</b></button><button class="ib gib gdx" data-ge="wdel:${j}" aria-label="Çıkar">${I_X}</button></div><input class="gwi" data-gf="wt:${j}" value="${esc(t)}" aria-label="Süre / tekrar"></div>`).join('')}</div>
+    <button class="add" data-ge="wadd" style="margin-top:10px">${I_P}Isınma hareketi ekle</button></div>
+  <div class="card"><h2>Bu antrenman</h2><div class="row"><button class="btn ghost sm" data-ge="wup" ${oi?'':'disabled'}>${I_UP} Sırada öne al</button><button class="btn ghost sm" data-ge="wdn" ${oi<pr.order.length-1?'':'disabled'}>${I_DN} Sırada geri al</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-ge="dup">Kopyasını oluştur</button>${pr.order.length>1?`<button class="btn ghost sm gdel" data-ge="wrm">Antrenmanı sil</button>`:''}</div></div>
+  <div class="row" style="margin:0 0 18px;justify-content:center"><button class="lnk" data-ge="reset">Varsayılan programa dön</button></div>`}
+function geRe(){const y=scrollY;renderGym();scrollTo({top:y})}
+function geAct(cmd){const i=cmd.indexOf(':'),a=i<0?cmd:cmd.slice(0,i),v=i<0?'':cmd.slice(i+1);const pr=PR();const w=GE&&W(GE);const n=+v;
+  if(G().cur&&a!=='close'){toast('Antrenman sürerken program değiştirilemez');return}
+  if(a==='open'){GE=W(v)?v:nextKey();renderGym();scrollTo({top:0});return}
+  if(a==='close'){GE=null;renderGym();scrollTo({top:0});return}
+  if(a==='sel'){GE=v;renderGym();return}
+  if(a==='new'||a==='dup'){const k='w'+uid();pr.w[k]=a==='dup'?{...clone(w),n:(w.n+' (kopya)').slice(0,30)}:{n:'Yeni antrenman',s:'Yeni',warm:[['bike','4 dk']],light:null,ex:[],cardio:10};pr.order.push(k);GE=k;save();renderGym();scrollTo({top:0});toast(a==='dup'?'Kopya oluşturuldu':'Yeni antrenman eklendi');return}
+  if(!w)return;
+  if(a==='up'&&n>0){[w.ex[n-1],w.ex[n]]=[w.ex[n],w.ex[n-1]]}
+  else if(a==='dn'&&n<w.ex.length-1){[w.ex[n+1],w.ex[n]]=[w.ex[n],w.ex[n+1]]}
+  else if(a==='del'){const r=w.ex.splice(n,1)[0];save();geRe();toast(`${EX(r[0]).n} çıkarıldı`,()=>{w.ex.splice(n,0,r);save();geRe()});return}
+  else if(a==='s+'){w.ex[n][1]=Math.min(10,w.ex[n][1]+1)}
+  else if(a==='s-'){w.ex[n][1]=Math.max(1,w.ex[n][1]-1)}
+  else if(a==='wdel'){const r=w.warm.splice(n,1)[0];if(w.light&&!w.warm.length)w.light=null;save();geRe();toast(`${EX(r[0]).n} çıkarıldı`,()=>{w.warm.splice(n,0,r);save();geRe()});return}
+  else if(a==='add'){pickEx(false);return}
+  else if(a==='wadd'){pickEx(true);return}
+  else if(a==='wup'||a==='wdn'){const o=pr.order,j=o.indexOf(GE),t=a==='wup'?j-1:j+1;if(t<0||t>=o.length)return;[o[j],o[t]]=[o[t],o[j]]}
+  else if(a==='wrm'){ask(`"${w.n}" silinsin mi? Geçmiş kayıtları kalır.`,'Sil',()=>{delete pr.w[GE];pr.order=pr.order.filter(x=>x!==GE);GE=pr.order[0];save();renderGym();toast('Antrenman silindi')});return}
+  else if(a==='reset'){ask('Program varsayılan üst/alt haline dönsün mü? Kendi değişikliklerin silinir, antrenman geçmişin kalır.','Varsayılana dön',()=>{G().prog={order:['A','B'],w:clone(GP0)};G().next=nextKey();GE='A';save();renderGym();toast('Varsayılan program yüklendi')});return}
+  save();geRe()}
+function pickEx(warm){const w=W(GE);const have=new Set((warm?w.warm:w.ex).map(r=>r[0]));const cust=G().custom||{};
+  const lib=Object.entries(GX).filter(([id,x])=>warm?!!x.w:!x.w&&id!=='treadmill');
+  const it=(id,x)=>`<button class="gpk ${have.has(id)?'in':''}" data-pk="${id}"><b>${esc(x.n)}</b><em>${have.has(id)?'Programda var':esc(x.d)}</em></button>`;
+  openSheet(`<h2>${warm?'Isınma hareketi ekle':'Hareket ekle'}</h2><p class="sub" style="margin:0 0 12px">Animasyonlu ve anlatımlı hareketler</p>
+   <div class="gpl">${lib.map(([id,x])=>it(id,x)).join('')}</div>
+   ${!warm&&Object.keys(cust).length?`<h3 class="gh3">Kendi hareketlerin</h3><div class="gpl">${Object.entries(cust).map(([id,x])=>it(id,{n:x.n,d:x.time?'Süreli':'Kendi hareketin'})).join('')}</div>`:''}
+   ${warm?'':`<h3 class="gh3">Listede yoksa</h3><div class="f"><label for="pkN">Hareketin adı</label><input type="text" id="pkN" maxlength="40" placeholder="ör. Cable kickback"></div>
+   <label class="gtg"><input type="checkbox" id="pkT"> Süreyle yapılan hareket (plank gibi)</label><button class="btn" id="pkA" style="width:100%;margin-top:10px">Kendi hareketimi ekle</button>`}
+   <button class="btn ghost" id="pkX" style="width:100%;margin-top:10px">Kapat</button>`);
+  const addId=(id)=>{if(warm)w.warm.push([id,'10 tekrar']);else{const t=EX(id).time;w.ex.push([id,3,t?30:10,t?45:12,t?45:60])}save();closeSheet();geRe();toast(`${EX(id).n} eklendi`)};
+  $$('#sh [data-pk]').forEach(b=>b.onclick=()=>{if(b.classList.contains('in')){toast('Bu hareket zaten programda');return}addId(b.dataset.pk)});
+  $('#pkX').onclick=closeSheet;
+  if(!warm)$('#pkA').onclick=()=>{const nm=$('#pkN').value.trim();if(!nm){toast('Hareketin adını yaz');return}const g=G();g.custom=g.custom||{};const id='c'+uid();g.custom[id]={n:nm,time:$('#pkT').checked};addId(id)}}
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.gf||!GE)return;const w=W(GE);if(!w)return;const[f,j]=t.dataset.gf.split(':');const k=+j;
+  if(f==='n'){w.n=t.value.trim().slice(0,30)||'Antrenman';w.s=w.n}
+  else if(f==='cardio'){w.cardio=Math.max(0,Math.min(90,Math.round(num(t.value)||0)))}
+  else if(f==='a'||f==='b'){const r=w.ex[k];let v=Math.max(1,Math.min(600,Math.round(num(t.value)||0)));if(!num(t.value)){geRe();return}r[f==='a'?2:3]=v;if(r[2]>r[3]){[r[2],r[3]]=[r[3],r[2]];save();geRe();return}}
+  else if(f==='rest'){w.ex[k][4]=+t.value}
+  else if(f==='wt'){w.warm[k][1]=t.value.trim().slice(0,60)}
+  save();if(f==='n'){const c=$(`#t-salon [data-ge="sel:${GE}"]`);if(c)c.textContent=w.n}});
 
 /* ---------- global events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#sh'))return;

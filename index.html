@@ -245,6 +245,18 @@ h2 .sp{margin-left:auto}
 .gerc2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .gerc2 input{width:100%;min-width:0;box-sizing:border-box;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;font-weight:700;text-align:center}
 .gupr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.gupr .gup{margin:0}
+.gcard{background:linear-gradient(135deg,#6E1230,#C42E4E);color:#fff;border-radius:20px;padding:16px;margin:4px 0 6px}
+.gcard>span{font-size:13px;opacity:.85}.gcard h2{color:#fff;font-size:24px!important;margin:2px 0 6px!important}.gcard p{margin:0 0 12px;font-size:15px;opacity:.95}
+.gcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gcs div{background:rgb(255 255 255/.14);border-radius:14px;padding:8px 10px}.gcs b{display:block;font-size:22px}.gcs i{font-style:normal;font-size:12px;opacity:.85}
+.gcs em{font-style:normal;font-weight:700}.gcard .gcs em.up{color:#C9F7B0}.gcard .gcs em.dn{color:#FFD0D6}
+.gcs2 div{background:var(--card2)}.gcs2 i{color:var(--muted);opacity:1}
+.gcl{list-style:none;padding:0;margin:0;display:grid;gap:6px}.gcl li{background:var(--card2);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}.gcl li span{font-size:13px;color:var(--muted)}
+.gpr{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.gpr li{display:grid;grid-template-columns:1fr 72px auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.gpr li:last-child{border:0}
+.gpr .n{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gpr .v{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}.gpr .v.up{color:var(--leaf);font-weight:700}
+.gsp{width:72px;height:24px}.gsp polyline{fill:none;stroke:var(--seed);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.gsp circle{fill:var(--seed)}
+button.it{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;min-width:0}
 </style>
 </head>
 <body>
@@ -967,8 +979,8 @@ function renderGym(){const el=$('#t-salon');const g=G();if(g.cur){renderSession(
     <h3 class="gh3">Antrenman</h3><div class="gxl">${p.ex.length?'':'<p class="sub" style="margin:0">Henüz hareket yok. Düzenle\'ye dokunup ekleyebilirsin.</p>'}${p.ex.map(r=>{const l=lastSets(r[0]);const h=progHint(r);return gxBtn(r[0],`${repTxt(r)} · ${r[4]} sn dinlenme${l?`<br><small>Son: ${setsTxt(r[0],l.s)}</small>`:''}${h?`<br><span class="gup">↑ ${h.txt}</span>`:''}`)}).join('')}</div>
     ${p.cardio?`<h3 class="gh3">Kardiyo</h3><div class="gxl">${gxBtn('treadmill',`${p.cardio} dk · eğim %8–12 · 5–5,5 km/s`)}</div>`:''}</div>
   <div class="note" style="--c:var(--leaf)"><b>İlerleme kuralı</b>İlk 2 hafta tekniğe odaklan; her setin sonunda 2–3 tekrar daha yapabilecek gücün kalsın. Bir harekette tüm setlerde aralığın üst ucuna ulaşınca (ör. 3×12) bir sonraki antrenmanda ağırlığı artır ve aralığın alt ucundan devam et. Uygulama bunu sana hareketin altında hatırlatır.</div>
-  <div class="card"><h2>Geçmiş</h2>${g.logs.length?`<ul class="items">${g.logs.slice(0,8).map(l=>{const ns=Object.values(l.sets||{}).reduce((a,s)=>a+s.length,0);const vol=Object.entries(l.sets||{}).reduce((a,[id,s])=>a+(EX(id)&&EX(id).time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
-      return`<li><div class="it" style="flex:1"><span class="n">${esc((W(l.type)||{}).n||l.name||'Antrenman')}</span><span class="q">${fmtShort(l.date)} · ${l.min} dk · ${ns} set${vol?` · ${fx(vol)} kg hacim`:''}</span></div><button class="lnk" data-gdel="${l.id}" aria-label="Sil">Sil</button></li>`}).join('')}</ul>`:'<p class="sub" style="margin:0">İlk antrenmanını bitirdiğinde burada görünecek.</p>'}</div>`}
+  ${progressHTML()}<div class="card"><h2>Geçmiş</h2>${g.logs.length?`<ul class="items">${g.logs.slice(0,8).map(l=>{const ns=Object.values(l.sets||{}).reduce((a,s)=>a+s.length,0);const vol=Object.entries(l.sets||{}).reduce((a,[id,s])=>a+(EX(id)&&EX(id).time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
+      return`<li><button class="it" data-glog="${l.id}"><span class="n">${esc((W(l.type)||{}).n||l.name||'Antrenman')}${l.feel?' '+FEEL.find(f=>f[0]===l.feel)[2]:''}</span><span class="q">${fmtShort(l.date)} · ${l.min} dk · ${ns} set${vol?` · ${fx(vol)} kg hacim`:''}</span></button><button class="lnk" data-gdel="${l.id}" aria-label="Sil">Sil</button></li>`}).join('')}</ul>`:'<p class="sub" style="margin:0">İlk antrenmanını bitirdiğinde burada görünecek.</p>'}</div>`}
 function renderSession(el){const c=G().cur,p=W(c.type);if(!p){G().cur=null;save();renderGym();return}const doneEx=p.ex.filter(r=>(c.sets[r[0]]||[]).filter(x=>x.done).length>=r[1]).length;
   const row=(r)=>{const[id,n,a,b,rest]=r;const ex=EX(id);const arr=c.sets[id]||[];const l=lastSets(id);const h=progHint(r);const N=Math.max(n,arr.length);let rows='';
     const st=r[5];for(let i=0;i<N;i++){const x=arr[i]||{};const lx=l&&(l.s[i]||l.s[l.s.length-1]);const kv=x.kg!==undefined?x.kg:(lx?lx.kg:(st??null));const rv=x.r!==undefined?x.r:(ex.time&&!lx&&st!=null?st:null);rows+=`<div class="gset ${x.done?'ok':''}"><span class="gi">${i+1}</span>${ex.time?'<span class="gu"></span>':`<label class="gin"><input inputmode="decimal" data-gin="${id}:${i}:kg" value="${kgS(kv)}" placeholder="–"><i>kg</i></label>`}<label class="gin"><input inputmode="numeric" data-gin="${id}:${i}:r" value="${rv??''}" placeholder="${lx?fx(lx.r):a+'–'+b}"><i>${ex.time?'sn':'tekrar'}</i></label><button class="gck" data-gset="${id}:${i}" aria-label="Set ${i+1} tamam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`}
@@ -1003,12 +1015,12 @@ function gFinish(){const g=G(),c=g.cur;const sets={};for(const[id,a]of Object.en
   const ns=Object.values(sets).reduce((a,s)=>a+s.length,0);
   const go=()=>{const min=Math.max(1,Math.round((Date.now()-c.start)/60000));const log={id:uid(),date:today(),type:c.type,name:W(c.type).n,min,sets,cardio:!!c.cardio};g.logs.unshift(log);g.next=after(c.type);g.cur=null;REST=null;restDraw();
     const d=D(today());d.acts=d.acts||[];d.acts.push({type:'fitness',min,int:'orta',id:uid(),gym:log.id});save();renderGym();window.scrollTo({top:0});
-    const vol=Object.entries(sets).reduce((a,[id,s])=>a+(EX(id).time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
-    openSheet(`<h2>Antrenman tamam 💪</h2><div class="psum"><b class="num">${min}</b><span>dakika</span><small>${ns} set${vol?` · ${fx(vol)} kg toplam hacim`:''}</small></div><p class="sub" style="margin:12px 0">Bugün sekmesine ${min} dk “Fitness / ağırlık” seansı eklendi. Sıradaki antrenman: <b>${W(g.next).n}</b>.</p><button class="btn" id="gOk" style="width:100%">Harika</button>`);$('#gOk').onclick=closeSheet};
+    gCard(log.id,true)};
   if(!ns)ask('Hiç set işaretlenmedi. Antrenman kaydedilmeden iptal edilsin mi? Sıradaki antrenman değişmez.','İptal et',()=>{g.cur=null;REST=null;restDraw();save();renderGym();toast('Antrenman iptal edildi')});else go()}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.gin)return;const c=G().cur;if(!c)return;const[id,i,f]=t.dataset.gin.split(':');const a=c.sets[id]||(c.sets[id]=[]);a[i]=a[i]||{};a[i][f]=num(t.value);save()});
 function gClick(b){const d=b.dataset;if(d.ge){geAct(d.ge);return true}if(d.gex){openGx(d.gex);return true}
   if(d.gapply){const c=G().cur;const[id,v]=d.gapply.split(':');const r=W(c.type).ex.find(q=>q[0]===id);const a=c.sets[id]||(c.sets[id]=[]);while(a.length<(r?r[1]:3))a.push({});const t=EX(id).time;a.forEach(x=>{if(!x.done){if(t)x.r=+v;else x.kg=+v}});save();const y=scrollY;renderGym();scrollTo({top:y});toast(t?`${fx(+v)} sn girildi`:`${kgS(+v)} kg girildi`);return true}
+  if(d.glog){gCard(d.glog,false);return true}
   if(d.gnext){const g=G();g.next=after(nextKey());save();renderGym();toast(`Sıradaki: ${W(g.next).n}`);return true}
   if(d.gview){GV=d.gview;renderGym();return true}
   if(d.gstart){gStart(d.gstart);return true}
@@ -1090,6 +1102,59 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.datase
   else if(f==='inc'){const v=num(t.value);w.ex[k][6]=v==null||v<=0?null:Math.min(50,v)}
   else if(f==='wt'){w.warm[k][1]=t.value.trim().slice(0,60)}
   save();if(f==='n'){const c=$(`#t-salon [data-ge="sel:${GE}"]`);if(c)c.textContent=w.n}});
+/* ---------- Salon: antrenman kartı ve ilerleme ---------- */
+const volOf=sets=>Object.entries(sets||{}).reduce((a,[id,s])=>a+(EX(id).time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
+const topOf=(id,s)=>{if(EX(id).time)return{kg:null,r:Math.max(...s.map(x=>x.r||0))};const kg=Math.max(...s.map(x=>x.kg||0));return{kg,r:Math.max(...s.filter(x=>(x.kg||0)===kg).map(x=>x.r||0))}};
+const kgT=v=>`${fx(v,v%1?1:0)} kg`;
+function history(id,upto){const L=G().logs,out=[];for(let i=L.length-1;i>=0;i--){const l=L[i];if(upto!=null&&i<upto)break;const s=l.sets&&l.sets[id];if(s&&s.length)out.push({d:l.date,i,t:topOf(id,s),s})}return out}/* eskiden yeniye */
+function analyze(log){const L=G().logs,idx=L.indexOf(log);const before=L.slice(idx+1);const res={prs:[],first:[],ups:[],stall:[],prev:null,vol:volOf(log.sets)};
+  res.prev=before.find(l=>l.type===log.type)||null;
+  for(const[id,s]of Object.entries(log.sets||{})){const ex=EX(id),cur=topOf(id,s);const ps=before.filter(l=>l.sets&&l.sets[id]&&l.sets[id].length);
+    if(!ps.length){res.first.push(id);continue}
+    if(ex.time){const best=Math.max(...ps.map(l=>topOf(id,l.sets[id]).r));if(cur.r>best)res.prs.push({id,txt:`${fx(cur.r)} sn (önceki en iyi ${fx(best)} sn)`})}
+    else{const best=Math.max(...ps.map(l=>topOf(id,l.sets[id]).kg));
+      if(cur.kg>best)res.prs.push({id,txt:`${kgT(cur.kg)} (önceki en iyi ${kgT(best)})`});
+      else if(cur.kg===best&&cur.kg>0){const br=Math.max(...ps.map(l=>{const t=topOf(id,l.sets[id]);return t.kg===best?t.r:0}));if(cur.r>br)res.prs.push({id,txt:`${kgT(cur.kg)} × ${cur.r} tekrar (önceki ${br})`})}}
+    const last3=[log,...ps].slice(0,3);if(last3.length===3){const ts=last3.map(l=>topOf(id,l.sets[id]));const tot=last3.map(l=>l.sets[id].reduce((a,x)=>a+(x.r||0),0));
+      if(ts.every(t=>t.kg===ts[0].kg&&(ex.time?t.r<=ts[2].r:true))&&tot[0]<=tot[2])res.stall.push(id)}}
+  const w=W(log.type);if(w)for(const r of w.ex){const s=log.sets&&log.sets[r[0]];if(s&&s.length>=r[1]&&s.every(x=>(x.r||0)>=r[3]))res.ups.push(r[0])}
+  return res}
+function weekInfo(ref){const all=G().logs,L=ref?all.slice(all.indexOf(ref)):all,ws=weekStart(ref?ref.date:today());const thisW=L.filter(l=>l.date>=ws&&l.date<addDays(ws,7)).length;let streak=0,k=ws;
+  const cnt=s=>L.filter(l=>l.date>=s&&l.date<addDays(s,7)).length;if(cnt(k)>=2)streak=1;k=addDays(k,-7);while(cnt(k)>=2){streak++;k=addDays(k,-7)}
+  const f=L.length?L[L.length-1].date:today();const weeks=Math.max(1,Math.min(4,Math.ceil((diffDays(today(),f)+1)/7)));const avg=L.filter(l=>diffDays(today(),l.date)<weeks*7).length/weeks;
+  return{thisW,streak,avg}}
+const FEEL=[['kolay','Kolaydı','😌'],['iyi','Tam kıvamında','💪'],['zor','Zorladı','🥵']];
+function gCard(id,fresh){const log=G().logs.find(l=>l.id===id);if(!log)return;const a=analyze(log),wi=weekInfo(log),ns=Object.values(log.sets||{}).reduce((x,s)=>x+s.length,0);
+  const isFirst=G().logs[G().logs.length-1]===log;let dv=null;if(a.prev){const pv=volOf(a.prev.sets);if(pv>0&&a.vol>0)dv=Math.round((a.vol-pv)/pv*100)}
+  let head,msg;
+  if(isFirst){head='İlk antrenman tamam!';msg='Bundan sonra her antrenmanını bir öncekiyle karşılaştırıp ilerlemeni burada göstereceğim.'}
+  else if(a.prs.length){head=a.prs.length>1?`${a.prs.length} yeni rekor!`:'Yeni rekor!';msg=dv!=null&&dv>0?`Toplam hacmin de geçen ${esc(log.name||'antrenman')} gününe göre %${dv} arttı. Güçleniyorsun.`:'Geçen haftalardan daha güçlüsün; veriler bunu gösteriyor.'}
+  else if(dv!=null&&dv>=3){head='Bir adım ileri';msg=`Toplam hacmin geçen ${esc(log.name||'antrenman')} gününe göre %${dv} arttı.`}
+  else if(dv!=null&&dv<=-10){head='Antrenman tamam';msg=`Hacim geçen sefere göre %${Math.abs(dv)} düşük. Uyku, yorgunluk ve beslenme bunu etkiler; bazı günler böyle geçer. Düzenli gelmek asıl kazanç.`}
+  else{head='İstikrarlı bir antrenman';msg='Geçen seferki seviyeni korudun. Tekrar aralığının üst ucuna ulaştığın hareketlerde ağırlığı artırınca rekorlar gelecek.'}
+  const li=(arr,f)=>`<ul class="gcl">${arr.map(f).join('')}</ul>`;
+  openSheet(`<div class="gcard"><span>${esc(log.name||'Antrenman')} · ${fmtShort(log.date)}</span><h2>${head}</h2><p>${msg}</p>
+    <div class="gcs"><div><b class="num">${log.min}</b><i>dakika</i></div><div><b class="num">${ns}</b><i>set</i></div><div><b class="num">${a.vol?fx(a.vol):'–'}</b><i>kg hacim${dv!=null?` <em class="${dv>=0?'up':'dn'}">${dv>=0?'↑':'↓'}%${Math.abs(dv)}</em>`:''}</i></div></div></div>
+   ${a.prs.length?`<h3 class="gh3">🏅 Rekorlar</h3>${li(a.prs,p=>`<li><b>${esc(EX(p.id).n)}</b><span>${p.txt}</span></li>`)}`:''}
+   ${a.ups.length?`<h3 class="gh3">↑ Sonraki antrenmanda artır</h3>${li(a.ups,id=>`<li><b>${esc(EX(id).n)}</b><span>Tüm setlerde aralığın üst ucuna ulaştın</span></li>`)}`:''}
+   ${a.stall.length?`<h3 class="gh3">Yerinde sayıyor</h3>${li(a.stall,id=>`<li><b>${esc(EX(id).n)}</b><span>Son 3 antrenmanda ilerleme yok. Her sette 1 tekrar fazlasını zorla ya da ağırlığı küçük bir adımla artır.</span></li>`)}`:''}
+   ${a.first.length&&!isFirst?`<p class="sub" style="margin:10px 0 0">İlk kez yapılanlar: ${a.first.map(id=>esc(EX(id).n)).join(', ')}</p>`:''}
+   <div class="note" style="--c:var(--violet);margin-top:14px"><b>${fresh||weekStart(log.date)===weekStart(today())?'Bu hafta':'O hafta'} ${wi.thisW}. antrenman</b>${wi.thisW>=2?'Haftalık hedef (2–3) tamam.':'Haftalık hedef 2–3 antrenman.'}${wi.streak>1?` ${wi.streak} haftadır hedefi tutturuyorsun.`:''}</div>
+   <h3 class="gh3">Nasıl geçti?</h3><div class="chips">${FEEL.map(([k,l,e])=>`<button class="chip ${log.feel===k?'on':''}" data-feel="${k}">${e} ${l}</button>`).join('')}</div>
+   ${fresh?`<p class="sub" style="margin:12px 0 0">Bugün sekmesine ${log.min} dk “Fitness / ağırlık” eklendi. Sıradaki: <b>${esc((W(G().next)||{}).n||'')}</b></p>`:''}
+   <button class="btn" id="gOk" style="width:100%;margin-top:14px">${fresh?'Harika':'Kapat'}</button>`);
+  $('#gOk').onclick=closeSheet;$$('#sh [data-feel]').forEach(b=>b.onclick=()=>{log.feel=log.feel===b.dataset.feel?null:b.dataset.feel;save();$$('#sh [data-feel]').forEach(x=>x.classList.toggle('on',x.dataset.feel===log.feel));renderGym()})}
+const spark=(vals)=>{if(vals.length<2)return'';const mn=Math.min(...vals),mx=Math.max(...vals),W=72,H=24;const pts=vals.map((v,i)=>`${(i/(vals.length-1)*W).toFixed(1)},${(mx===mn?H/2:H-2-(v-mn)/(mx-mn)*(H-4)).toFixed(1)}`).join(' ');
+  return`<svg class="gsp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}"/><circle cx="${pts.split(' ').pop().split(',')[0]}" cy="${pts.split(' ').pop().split(',')[1]}" r="2.6"/></svg>`};
+function progressHTML(){const L=G().logs;if(!L.length)return'';const wi=weekInfo();
+  const ids=[...new Set(PR().order.flatMap(k=>W(k).ex.map(r=>r[0])))];const rows=[],stall=[];
+  for(const id of ids){const h=history(id);if(h.length<2)continue;const ex=EX(id);const f=h[0].t,l=h[h.length-1].t;const v0=ex.time?f.r:f.kg,v1=ex.time?l.r:l.kg;const d=v1-v0;
+    rows.push({id,d,pct:v0?d/v0*100:0,txt:ex.time?`${fx(v0)} → ${fx(v1)} sn`:`${kgS(v0)} → ${kgS(v1)} kg`,sp:spark(h.map(x=>ex.time?x.t.r:x.t.kg+x.t.r/100))});
+    const lg=L.find(x=>x.sets&&x.sets[id]);if(lg&&analyze(lg).stall.includes(id))stall.push(id)}
+  rows.sort((a,b)=>b.pct-a.pct);const imp=rows.filter(r=>r.d>0).length;
+  return`<div class="card"><h2>İlerleme</h2><div class="gcs gcs2"><div><b class="num">${L.length}</b><i>antrenman</i></div><div><b class="num">${fx(wi.avg,1)}</b><i>haftada ort.</i></div><div><b class="num">${wi.streak}</b><i>hafta seri</i></div></div>
+   ${rows.length?`<p class="sub" style="margin:12px 0 6px">${imp?`${rows.length} hareketin ${imp}'inde ilk antrenmana göre ilerleme var.`:'Henüz kilo artışı yok; tekrar aralığının üst ucuna ulaşınca öneri çıkacak.'}</p><ul class="gpr">${rows.map(r=>`<li><span class="n">${esc(EX(r.id).n)}</span>${r.sp}<span class="v ${r.d>0?'up':''}">${r.txt}</span></li>`).join('')}</ul>`:'<p class="sub" style="margin:12px 0 0">Bir hareketi ikinci kez yaptığında gelişimini burada göreceksin.</p>'}
+   ${stall.length?`<div class="note" style="--c:var(--amber);margin:12px 0 0"><b>Yerinde sayanlar</b>${stall.map(id=>esc(EX(id).n)).join(', ')}: son 3 antrenmanda ilerleme yok. Tekrarı zorla ya da ağırlığı küçük bir adımla artır.</div>`:''}</div>`}
 
 /* ---------- global events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#sh'))return;

@@ -946,6 +946,9 @@ E.treadmill={n:'Eğimli yürüyüş',d:'Koşu bandı',ph:'Walking_Treadmill',m:[
  hl:J=>[]};
 return E})();
 /* ---------- Salon: program ve antrenman ---------- */
+/* tek seferlik: dinlenme günü 1400 kcal, spor payı %50 (Aralık 2026) */
+try{if(!S.mig1400&&S.profile){const p=S.profile;if(p.auto!==false){const t=autoTargets(p,curKg(today()));if(t){if(num(p.prot)==null)p.prot=t.p;if(num(p.fat)==null)p.fat=t.fat;if(num(p.fib)==null)p.fib=t.fib}}p.auto=false;p.kcal=1400;p.sportPct=50;S.mig1400=1;save()}}catch(e){}
+
 const GP0={
  A:{n:'Üst vücut',s:'Üst',warm:[['bike','4 dk'],['armcirc','10 öne + 10 geriye'],['catcow','8 tekrar']],light:['latpd','Çalışma ağırlığının yarısıyla 1×12–15 hafif set'],
   ex:[['latpd',3,10,12,90],['row',3,10,12,90],['chest',3,10,12,90],['shpress',3,10,12,90],['latraise',3,12,15,60],['facepull',3,12,15,60],['curl',3,10,12,60],['ohtri',3,10,12,60]],cardio:15},

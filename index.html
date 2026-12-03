@@ -932,13 +932,13 @@ return E})();
 /* ---------- Salon: program ve antrenman ---------- */
 const GP0={
  A:{n:'Üst vücut',s:'Üst',warm:[['bike','4 dk'],['armcirc','10 öne + 10 geriye'],['catcow','8 tekrar']],light:['latpd','Çalışma ağırlığının yarısıyla 1×12–15 hafif set'],
-  ex:[['latpd',3,10,12,90],['row',3,10,12,90],['chest',3,10,12,90],['shpress',3,10,12,90],['latraise',2,12,15,60],['facepull',2,12,15,60],['curl',2,10,12,60],['ohtri',2,10,12,60]],cardio:15},
+  ex:[['latpd',3,10,12,90],['row',3,10,12,90],['chest',3,10,12,90],['shpress',3,10,12,90],['latraise',3,12,15,60],['facepull',3,12,15,60],['curl',3,10,12,60],['ohtri',3,10,12,60]],cardio:15},
  B:{n:'Alt vücut',s:'Alt',warm:[['bike','4 dk'],['bwsquat','10 tekrar'],['bridge','10 tekrar'],['legswing','10 öne-arka + 10 yana, her bacak']],light:['legpress','Hafif ağırlıkla 1×12–15 ısınma seti'],
-  ex:[['legpress',3,10,12,90],['legext',2,12,15,60],['legcurl',2,12,15,60],['abd',2,15,20,60],['add',2,15,20,60],['hipthrust',3,10,12,90],['splitsq',2,8,10,60],['plank',3,30,45,45]],cardio:10}};
+  ex:[['legpress',3,10,12,90],['legext',3,12,15,60],['legcurl',3,12,15,60],['abd',3,15,20,60],['add',3,15,20,60],['hipthrust',3,10,12,90],['splitsq',3,8,10,60],['plank',3,30,45,45]],cardio:10}};
 let GV=null,GE=null,REST=null,RT=null;
 const G=()=>S.gym||(S.gym={next:'A',cur:null,logs:[]});
 const clone=o=>JSON.parse(JSON.stringify(o));
-function PR(){const g=G();if(!g.prog||!g.prog.order||!g.prog.order.length)g.prog={order:['A','B'],w:clone(GP0)};return g.prog}
+function PR(){const g=G();if((g.pv||1)<2){if(g.prog&&g.prog.w)for(const k of['A','B']){const w=g.prog.w[k];if(w)w.ex.forEach(r=>{if(r[1]===2&&GP0[k].ex.some(q=>q[0]===r[0]))r[1]=3})}g.pv=2}if(!g.prog||!g.prog.order||!g.prog.order.length)g.prog={order:['A','B'],w:clone(GP0)};return g.prog}
 const W=k=>PR().w[k];
 function nextKey(){const o=PR().order;return o.includes(G().next)?G().next:o[0]}
 function after(k){const o=PR().order;const i=o.indexOf(k);return o[(i+1)%o.length]}

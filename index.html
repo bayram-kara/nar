@@ -997,14 +997,14 @@ function gFinish(){const g=G(),c=g.cur;const sets={};for(const[id,a]of Object.en
     const d=D(today());d.acts=d.acts||[];d.acts.push({type:'fitness',min,int:'orta',id:uid(),gym:log.id});save();renderGym();window.scrollTo({top:0});
     const vol=Object.entries(sets).reduce((a,[id,s])=>a+(EX(id).time?0:s.reduce((b,x)=>b+(x.kg||0)*(x.r||0),0)),0);
     openSheet(`<h2>Antrenman tamam 💪</h2><div class="psum"><b class="num">${min}</b><span>dakika</span><small>${ns} set${vol?` · ${fx(vol)} kg toplam hacim`:''}</small></div><p class="sub" style="margin:12px 0">Bugün sekmesine ${min} dk “Fitness / ağırlık” seansı eklendi. Sıradaki antrenman: <b>${W(g.next).n}</b>.</p><button class="btn" id="gOk" style="width:100%">Harika</button>`);$('#gOk').onclick=closeSheet};
-  if(!ns)ask('Hiç set işaretlenmedi. Yine de bitirilsin mi?','Bitir',go);else go()}
+  if(!ns)ask('Hiç set işaretlenmedi. Antrenman kaydedilmeden iptal edilsin mi? Sıradaki antrenman değişmez.','İptal et',()=>{g.cur=null;REST=null;restDraw();save();renderGym();toast('Antrenman iptal edildi')});else go()}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.gin)return;const c=G().cur;if(!c)return;const[id,i,f]=t.dataset.gin.split(':');const a=c.sets[id]||(c.sets[id]=[]);a[i]=a[i]||{};a[i][f]=num(t.value);save()});
 function gClick(b){const d=b.dataset;if(d.ge){geAct(d.ge);return true}if(d.gex){openGx(d.gex);return true}
   if(d.gview){GV=d.gview;renderGym();return true}
   if(d.gstart){gStart(d.gstart);return true}
   if(d.gfin){gFinish();return true}
   if(d.gcancel){ask('Antrenman iptal edilsin mi? Girdiğin setler silinir.','İptal et',()=>{G().cur=null;REST=null;restDraw();save();renderGym()});return true}
-  if(d.gdel){ask('Bu antrenman kaydı silinsin mi?','Sil',()=>{const g=G();g.logs=g.logs.filter(l=>l.id!==d.gdel);for(const k in S.days){const a=S.days[k].acts;if(a)S.days[k].acts=a.filter(x=>x.gym!==d.gdel)}save();renderGym()});return true}
+  if(d.gdel){ask('Bu antrenman kaydı silinsin mi?','Sil',()=>{const g=G();const i=g.logs.findIndex(l=>l.id===d.gdel);const dl=g.logs[i];if(i===0&&dl&&W(dl.type)&&g.next===after(dl.type))g.next=dl.type;g.logs=g.logs.filter(l=>l.id!==d.gdel);for(const k in S.days){const a=S.days[k].acts;if(a)S.days[k].acts=a.filter(x=>x.gym!==d.gdel)}save();renderGym()});return true}
   if(d.gwarm){const c=G().cur;c.warm[d.gwarm]=!c.warm[d.gwarm];save();b.classList.toggle('on',!!c.warm[d.gwarm]);return true}
   if(d.gcardio){const c=G().cur;c.cardio=!c.cardio;save();b.classList.toggle('on',c.cardio);return true}
   if(d.gadd){const c=G().cur;const a=c.sets[d.gadd]||(c.sets[d.gadd]=[]);const n=(W(c.type).ex.find(r=>r[0]===d.gadd)||[0,0])[1];while(a.length<n)a.push({});a.push({});save();renderGym();return true}

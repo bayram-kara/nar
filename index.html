@@ -241,6 +241,7 @@ h2 .sp{margin-left:auto}
 .gtg{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}
 .gdel{color:var(--seed)}
 .btn.ghost svg{width:16px;height:16px;vertical-align:-3px}
+.gyh .gnx{color:#fff;opacity:.85;font-size:13px;min-height:28px;padding:0;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -952,7 +953,7 @@ const playI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-
 const gxBtn=(id,extra='')=>`<button class="gxb" data-gex="${id}" aria-label="${esc(EX(id).n)} nasıl yapılır"><span class="gth">${playI}</span><span class="gxt"><b>${esc(EX(id).n)}</b><em>${extra||esc(EX(id).d)}</em></span></button>`;
 function renderGym(){const el=$('#t-salon');const g=G();if(g.cur){renderSession(el);return}
   if(GE&&W(GE)){renderEdit(el);return}GE=null;const nx=nextKey(),pv=(GV&&W(GV))?GV:nx,p=W(pv),np=W(nx);const oth=PR().order.filter(k=>k!==nx);const wk=g.logs.filter(l=>diffDays(today(),l.date)<7).length;
-  el.innerHTML=`<div class="card hi gyh"><span class="sub">Sıradaki antrenman</span><h2 style="font-size:28px;margin:2px 0 4px">${np.n}</h2><p class="sub" style="margin:0 0 14px">${np.ex.length} hareket · bu hafta ${wk} antrenman</p>
+  el.innerHTML=`<div class="card hi gyh"><div class="row" style="justify-content:space-between"><span class="sub">Sıradaki antrenman</span>${PR().order.length>1?`<button class="lnk gnx" data-gnext="1">Sırayı değiştir</button>`:''}</div><h2 style="font-size:28px;margin:2px 0 4px">${np.n}</h2><p class="sub" style="margin:0 0 14px">${np.ex.length} hareket · bu hafta ${wk} antrenman</p>
     <div class="row"><button class="btn gst" data-gstart="${nx}">${playI}Antrenmanı başlat</button>${oth.length===1?`<button class="lnk gsw" data-gstart="${oth[0]}">Bugün ${esc(W(oth[0]).n.toLocaleLowerCase('tr'))} yap</button>`:''}</div>${oth.length>1?`<div class="chips" style="margin-top:10px">${oth.map(k=>`<button class="chip gsw2" data-gstart="${k}">${esc(W(k).n)}</button>`).join('')}</div>`:''}</div>
   <div class="card"><h2>Program <button class="add sp" data-ge="open:${pv}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Düzenle</button></h2><div class="chips" style="margin-bottom:6px">${PR().order.map(k=>`<button class="chip ${pv===k?'on':''}" data-gview="${k}">${esc(W(k).n)}</button>`).join('')}</div>
     ${p.warm.length?`<h3 class="gh3">Isınma</h3><div class="gxl">${p.warm.map(([id,t])=>gxBtn(id,t)).join('')}${p.light?`<p class="sub gli">+ ${esc(EX(p.light[0]).n)}: ${esc(p.light[1])}</p>`:''}</div>`:''}
@@ -1000,6 +1001,7 @@ function gFinish(){const g=G(),c=g.cur;const sets={};for(const[id,a]of Object.en
   if(!ns)ask('Hiç set işaretlenmedi. Antrenman kaydedilmeden iptal edilsin mi? Sıradaki antrenman değişmez.','İptal et',()=>{g.cur=null;REST=null;restDraw();save();renderGym();toast('Antrenman iptal edildi')});else go()}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.gin)return;const c=G().cur;if(!c)return;const[id,i,f]=t.dataset.gin.split(':');const a=c.sets[id]||(c.sets[id]=[]);a[i]=a[i]||{};a[i][f]=num(t.value);save()});
 function gClick(b){const d=b.dataset;if(d.ge){geAct(d.ge);return true}if(d.gex){openGx(d.gex);return true}
+  if(d.gnext){const g=G();g.next=after(nextKey());save();renderGym();toast(`Sıradaki: ${W(g.next).n}`);return true}
   if(d.gview){GV=d.gview;renderGym();return true}
   if(d.gstart){gStart(d.gstart);return true}
   if(d.gfin){gFinish();return true}
